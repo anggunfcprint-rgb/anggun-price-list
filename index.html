@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0757a6">
+<title>Daftar Harga Anggun Fotocopy</title>
+<style>
+:root{--blue:#0757a6;--navy:#082b59;--yellow:#ffd21c;--ink:#172638;--muted:#62748a;--line:#dce5ef;--bg:#f3f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
+.top{background:linear-gradient(120deg,#064a96,#0874c9);color:white;padding:22px 18px 28px}
+.top-inner{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-weight:900;letter-spacing:.04em;font-size:20px}.tag{font-size:11px;opacity:.85;margin-top:4px;letter-spacing:.08em}
+main{max-width:1120px;margin:22px auto;padding:0 16px 40px}
+.headline{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}.headline h1{margin:0;font-size:25px}.muted{color:var(--muted);font-size:13px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 24px #193b5b0b;margin-bottom:16px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.input,select{border:1px solid #cfdbe8;border-radius:11px;padding:12px 13px;font:inherit;background:#fff;min-width:0}.input.search{width:min(100%,460px)}
+.btn{border:0;border-radius:11px;padding:12px 16px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer}.btn.secondary{background:#e9f2fb;color:var(--blue)}
+.slide-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 8px 24px #193b5b0b}
+.slide-frame{position:relative;display:flex;align-items:center;justify-content:center;min-height:300px;background:linear-gradient(145deg,#082b59,#0c63b4);border-radius:16px;overflow:hidden;padding:12px}
+.slide-image{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;cursor:zoom-in;box-shadow:0 14px 36px #001a3b55}
+.slide-image-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff;font-size:14px;font-weight:700;z-index:1;pointer-events:none}
+.slide-image-status.hidden{display:none!important}.slide-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid #ffffff88;border-radius:50%;background:#052b5dcc;color:#fff;font-size:26px;cursor:pointer;z-index:2}
+.slide-arrow:disabled{opacity:.25}.slide-arrow.prev{left:12px}.slide-arrow.next{right:12px}
+.slide-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 4px 4px}
+.slide-title{font-size:17px;font-weight:900;color:var(--navy)}.slide-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.slide-actions{display:flex;align-items:center;gap:8px}.slide-position{font-size:12px;color:var(--muted);font-weight:800;min-width:68px;text-align:center}
+.slide-progress{height:6px;background:#e7edf4;border-radius:99px;overflow:hidden;margin:8px 4px 2px}.slide-progress>div{height:100%;width:0;background:linear-gradient(90deg,#0872c9,#ffd21c)}
+.slide-empty{padding:70px 18px;text-align:center;color:#fff;background:linear-gradient(145deg,#082b59,#0c63b4);border-radius:16px}
+.modal{position:fixed;inset:0;background:#05162be8;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.open{display:flex}.modal img{max-width:min(94vw,1200px);max-height:94vh;object-fit:contain;border-radius:8px}
+.close{position:absolute;right:18px;top:14px;background:#ffffff22;color:#fff;border:1px solid #ffffff70;border-radius:999px;padding:10px 14px;cursor:pointer}
+.small{font-size:11px;color:var(--muted);line-height:1.5}
+@media(max-width:640px){.top-inner{align-items:flex-start}.headline{align-items:flex-start;flex-direction:column}.panel,.slide-panel{padding:12px}.slide-frame{min-height:240px;padding:8px}.slide-actions{width:100%;justify-content:space-between}.slide-arrow{width:38px;height:38px;font-size:23px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><div><div class="brand">ANGGUN FOTOCOPY</div><div class="tag">PERCETAKAN • STATIONERY • SABLON</div></div><div class="tag">PRICE LIST CUSTOMER</div></div></header>
+<main>
+<div class="headline"><div><h1>Daftar Harga</h1><div class="muted">Geser atau gunakan tombol panah untuk melihat kelompok produk berikutnya.</div></div><div class="muted" id="galleryCount">Memuat slide…</div></div>
+<section class="panel"><div class="row"><input id="searchBox" class="input search" placeholder="Cari kelompok atau nama produk…"><select id="categoryFilter"><option value="">Semua kelompok</option></select><button class="btn secondary" id="reloadGallery">Muat ulang</button></div></section>
+<section class="slide-panel">
+<div class="slide-frame" id="slideFrame"><div id="slideImageStatus" class="slide-image-status">Menghubungkan ke daftar harga…</div>
+<button class="slide-arrow prev" id="prevSlide" aria-label="Slide sebelumnya">‹</button><img id="slideImage" class="slide-image" alt="Price List Anggun Fotocopy">
+<button class="slide-arrow next" id="nextSlide" aria-label="Slide berikutnya">›</button></div>
+<div class="slide-meta"><div><div class="slide-title" id="slideTitle">Memuat daftar harga…</div><div class="slide-sub" id="slideSub"></div></div>
+<div class="slide-actions"><span class="slide-position" id="slidePosition">0 / 0</span><button class="btn secondary" id="prevBottom">‹ Sebelumnya</button><button class="btn" id="nextBottom">Berikutnya ›</button></div></div>
+<div class="slide-progress"><div id="slideProgress"></div></div></section>
+<div class="small" style="text-align:center;margin-top:12px">Ketuk gambar untuk memperbesar. Pada HP, gambar juga dapat digeser ke kiri atau kanan.</div>
+</main>
+<div class="modal" id="imageModal"><button class="close" id="closeModal">Tutup ×</button><img id="modalImg" alt="Price List diperbesar"></div>
+<script>
+let gallery=[],filtered=[],index=0,requestToken=0;
+const $=id=>document.getElementById(id);
+async function api(path){const r=await fetch(path,{cache:'no-store'});const j=await r.json();if(!r.ok||j.ok===false)throw new Error(j.error||'Gagal memuat data');return j.data===undefined?j:j.data;}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function loadGallery(){
+ $('slideTitle').textContent='Memuat daftar harga…';$('slideImageStatus').textContent='Menghubungkan ke daftar harga…';$('slideImageStatus').classList.remove('hidden');
+ try{
+  gallery=await api('/api/gallery');const cats=[...new Set(gallery.map(x=>x.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id'));
+  $('categoryFilter').innerHTML='<option value="">Semua kelompok</option>'+cats.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+  index=0;render();
+ }catch(e){$('slideFrame').classList.add('slide-empty');$('slideFrame').innerHTML='<div>'+escapeHtml(e.message)+'<br><br>Silakan hubungi admin Anggun Fotocopy.</div>';}
+}
+function render(){
+ const q=$('searchBox').value.toLowerCase().trim(),cat=$('categoryFilter').value;
+ filtered=gallery.filter(x=>(!q||x.name.toLowerCase().includes(q)||(x.searchText||'').toLowerCase().includes(q))&&(!cat||x.category===cat));
+ const total=filtered.length;$('galleryCount').textContent=total+' kelompok gambar';
+ if(!total){$('slideImageStatus').textContent='Belum ada gambar yang cocok.';$('slideImageStatus').classList.remove('hidden');$('slideImage').removeAttribute('src');$('slideTitle').textContent='Tidak ada kelompok ditemukan';$('slideSub').textContent='Ubah pencarian atau filter kelompok.';$('slidePosition').textContent='0 / 0';$('slideProgress').style.width='0%';return;}
+ index=Math.max(0,Math.min(index,total-1));const item=filtered[index];
+ $('slideTitle').textContent=item.name;$('slideSub').textContent=(item.productCount||0)+' produk dalam kelompok ini • Diperbarui '+(item.updatedAt?new Date(item.updatedAt).toLocaleDateString('id-ID'):'');
+ $('slidePosition').textContent=(index+1)+' / '+total;$('slideProgress').style.width=((index+1)/total*100)+'%';
+ $('prevSlide').disabled=$('nextSlide').disabled=$('prevBottom').disabled=$('nextBottom').disabled=total<2;
+ loadImage(item);
+}
+async function loadImage(item){
+ const token=++requestToken;$('slideImageStatus').textContent='Memuat gambar Price List…';$('slideImageStatus').classList.remove('hidden');
+ try{const j=await api('/api/image?key='+encodeURIComponent(item.groupKey));if(token!==requestToken)return;
+  const img=$('slideImage');img.onload=()=>{if(token===requestToken)$('slideImageStatus').classList.add('hidden');};
+  img.onerror=()=>{$('slideImageStatus').textContent='Gambar gagal ditampilkan.';};
+  img.src=j.dataUrl;$('modalImg').dataset.src=j.dataUrl;
+ }catch(e){if(token!==requestToken)return;$('slideImageStatus').textContent='Gambar belum dapat dimuat: '+e.message;}
+}
+function move(d){if(!filtered.length)return;index=(index+d+filtered.length)%filtered.length;render();}
+function openModal(){const src=$('modalImg').dataset.src;if(src){$('modalImg').src=src;$('imageModal').classList.add('open');}}
+$('prevSlide').onclick=$('prevBottom').onclick=()=>move(-1);$('nextSlide').onclick=$('nextBottom').onclick=()=>move(1);
+$('reloadGallery').onclick=loadGallery;$('searchBox').oninput=()=>{index=0;render();};$('categoryFilter').onchange=()=>{index=0;render();};
+$('slideImage').onclick=openModal;$('closeModal').onclick=()=>{$('imageModal').classList.remove('open');$('modalImg').removeAttribute('src');};
+$('imageModal').onclick=e=>{if(e.target===$('imageModal'))$('closeModal').click();};
+let touchX=0;$('slideFrame').addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});
+$('slideFrame').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>55)move(dx<0?1:-1);},{passive:true});
+loadGallery();
+</script>
+</body></html>
