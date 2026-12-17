@@ -1,5 +1,4 @@
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby6RqPdfyWE2BPsx-zL-cYQIMEJd85BhHzozFT7syYwQqA56b7epJr-Hgm6Kp2VOErh/exec";
-";
 
 export default {
   async fetch(request, env) {
