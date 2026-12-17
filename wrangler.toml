@@ -1,6 +1,6 @@
-name = "anggun-price-list-customer"
+name = "anggun-price-list"
 main = "src/index.js"
-compatibility_date = "2026-12-18"
+compatibility_date = "2026-12-17"
 
 [assets]
 directory = "./public"
